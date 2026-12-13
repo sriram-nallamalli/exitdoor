@@ -1,0 +1,13 @@
+{
+  "name": "exitdoor",
+  "version": "1.0.0",
+  "description": "How much of your Solana wallet can you actually sell? Exit liquidity from Coingecko onchain data.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

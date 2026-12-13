@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exit Door: how much of your Solana wallet can you actually sell?</title>
+  <meta name="description" content="Checks every token in a Solana wallet against its real DEX liquidity and shows how much you could sell before slippage eats you.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Exit Door</div>
+    <p class="tag">Market cap says what your bag is worth. Liquidity says what you can sell it for.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="in-title">
+      <h1 id="in-title">Check a wallet</h1>
+      <div class="row">
+        <button id="connect" class="primary" type="button">Connect Phantom</button>
+        <span class="or">or</span>
+        <input id="addr" type="text" spellcheck="false" autocomplete="off" placeholder="Paste any Solana wallet address" aria-label="Solana wallet address">
+        <button id="go" type="button">Check</button>
+      </div>
+      <p class="hint">Read-only. Exit Door asks your wallet for its address and never asks you to sign anything.</p>
+
+      <details id="tokens-box">
+        <summary>Or check tokens without a wallet</summary>
+        <div class="row">
+          <textarea id="mints" rows="2" spellcheck="false" placeholder="Token mint addresses, separated by commas or new lines" aria-label="Token mint addresses"></textarea>
+          <label class="size">Position size
+            <input id="size" type="number" min="1" step="100" value="10000" aria-label="Position size in US dollars"> USD
+          </label>
+          <button id="go-tokens" type="button">Check tokens</button>
+        </div>
+        <p class="hint">Try: <button class="link" data-sample="bonk">BONK, WIF, JUP, TRUMP</button></p>
+      </details>
+
+      <div class="controls">
+        <label>Slippage you'd accept
+          <select id="threshold">
+            <option value="0.01">1%</option>
+            <option value="0.02">2%</option>
+            <option value="0.05" selected>5%</option>
+            <option value="0.10">10%</option>
+          </select>
+        </label>
+        <label>Crowd exit: holders of
+          <select id="crowd">
+            <option value="0.001">0.1%</option>
+            <option value="0.01" selected>1%</option>
+            <option value="0.05">5%</option>
+            <option value="0.10">10%</option>
+          </select>
+          of market cap sell together
+        </label>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="summary" class="cards" hidden></section>
+
+    <section id="results" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col" class="num">Your value</th>
+              <th scope="col" class="num" title="Token-side liquidity across all of its DEX pools on Solana">DEX liquidity</th>
+              <th scope="col" class="num" title="Market cap (or FDV) divided by DEX liquidity">Cap / liquidity</th>
+              <th scope="col" class="num">Sell all now: you get</th>
+              <th scope="col" class="num">Sellable within your limit</th>
+              <th scope="col" title="If holders of the chosen share of market cap sold at once">Crowd exit</th>
+              <th scope="col"><span class="sr-only">Check route</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="attrib">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a>. Balances from Solana mainnet RPC. Routes from Jupiter.</p>
+      <details class="method">
+        <summary>How the numbers are worked out</summary>
+        <p>For each token, Coingecko reports the dollar value of that token sitting in all of its DEX pools on Solana. Exit Door treats those pools as constant-product pools. Selling <em>s</em> dollars into <em>L</em> dollars of liquidity returns <em>s × L / (L + s)</em>, so the share you lose is <em>s / (L + s)</em> and the pool price falls by <em>1 − (L / (L + s))²</em>. When a router splits an order across pools at the same price, the result matches one pool holding the summed liquidity, which is why one number per token is enough.</p>
+        <p>Concentrated-liquidity pools (Orca, Raydium CLMM, Meteora DLMM) can be deeper near the price and thinner further out, and swap fees are left out. So treat each row as an estimate and press <strong>Check on Jupiter</strong> to get a live route quote for that exact amount. Tokens still on a launchpad bonding curve are not modelled.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a></span>
+    <span>Not financial advice. Estimates only.</span>
+  </footer>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
