@@ -15,11 +15,11 @@ Exit Door reads a wallet, checks every token against its real DEX liquidity with
 
 Track: **Trading & Financial Markets** (Long Tail hackathon by Coingecko API and Superteam). Built from 11 Dec 2026.
 
-Live demo: `<add your Vercel URL>`
-Demo video: `<add your YouTube, Loom or X link>`
+Live demo: https://sriram-nallamalli.github.io/exitdoor/
+Demo video (80 seconds): https://sriram-nallamalli.github.io/exitdoor/docs/demo.mp4
 
-![Wallet view](docs/screenshot-wallet.png)
-![Token check](docs/screenshot-tokens.png)
+![Check tokens or a wallet](docs/screenshot-wallet.png)
+![Per-token table with a live Jupiter route](docs/screenshot-tokens.png)
 
 ## Who it's for
 
