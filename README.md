@@ -112,3 +112,7 @@ Exit Door shows estimates from public market data. It doesn't tell you what to b
 ## License
 
 MIT
+
+## Run it on a static host (no server, no keys)
+
+The page also works as plain files, for example on GitHub Pages. When the host has no `/api` functions, `src/direct.js` sends the same read-only calls straight from the browser to Coingecko's public on-chain API (GeckoTerminal), api.coingecko.com, Solana's public RPC and Jupiter's keyless quote API. No key is needed, and nothing is signed or sent. To try it locally: `npx serve .` and open the printed address.

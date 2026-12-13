@@ -1,3 +1,4 @@
+import "./direct.js";
 import { analyzePortfolio, crowdExit, capToLiquidity } from "./exit.js";
 import {
   parseHoldings, parseMultiTokens, joinHoldings, chunk, parseJupiterQuote,
