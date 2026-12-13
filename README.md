@@ -20,6 +20,7 @@ Demo video (80 seconds): https://sriram-nallamalli.github.io/exitdoor/docs/demo.
 
 ![Check tokens or a wallet](docs/screenshot-wallet.png)
 ![Per-token table with a live Jupiter route](docs/screenshot-tokens.png)
+![A real wallet: 5 tokens worth $1 or more, checked](docs/screenshot-wallet-real.png)
 
 ## Who it's for
 
