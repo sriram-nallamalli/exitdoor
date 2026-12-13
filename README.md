@@ -79,7 +79,7 @@ npm test                  # 21 tests, all offline, using recorded API responses
 ### Deploy on Vercel
 
 1. Import the GitHub repo in Vercel. Framework preset: **Other**. No build command.
-2. In **Settings > Environment Variables**, add `COINGECKO_API_KEY`, `COINGECKO_PLAN` (`pro` for the hackathon Analyst key, `demo` for a free Demo key), `SOLANA_RPC_URL` and, optionally, `JUPITER_API_KEY`.
+2. Optionally, in **Settings > Environment Variables**, add `SOLANA_RPC_URL`, `JUPITER_API_KEY`, and `COINGECKO_API_KEY` with `COINGECKO_PLAN` (`demo` for a free Demo key, `pro` for a paid key). The app runs without any of them.
 3. Deploy. The static page is served from the repo root and `api/*.js` become serverless functions.
 
 ## Environment variables
